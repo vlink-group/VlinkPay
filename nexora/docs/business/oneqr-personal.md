@@ -1,6 +1,6 @@
 ## One QR cho tài khoản Personal — sidebar và màn hình quản lý
 
-**Cập nhật lần cuối:** 28/10/2026
+**Cập nhật lần cuối:** 21 tháng 12 năm 2026
 
 **Đối tượng đọc:** PO, người thiết kế, người dựng prototype và đội phát triển
 
@@ -55,24 +55,24 @@ Code tham chiếu hiện gắn phần quản lý One QR với Business. Những 
 
 #### Cấu trúc và màn hình đích
 
-Nhóm One QR có năm mục con theo thứ tự sau:
+Nhóm One QR dùng thứ tự các mục tương ứng trong sidebar Business. **Quảng cáo** nằm ngay sau **Tip QR**. **Referral Link** giữ lối vào riêng cho Personal và đứng cuối nhóm.
 
 ```text
 One QR
   One QR
   Tip QR
+  Quảng cáo
   Accept Payment
   Referral Link
-  Quảng cáo
 ```
 
 | Mục con | Màn hình đích | Chưa liên kết tiệm | Đã liên kết tiệm |
 |---|---|---|---|
 | One QR | Quản lý trang One QR cá nhân | Sử dụng được | Cùng chức năng cá nhân |
 | Tip QR | QR nhận tip dùng lại từ My QR của thợ | Hiển thị tình trạng và hướng dẫn theo B7 | Hiển thị QR theo tiệm và quyền hợp lệ |
+| Quảng cáo | Kích hoạt và xem kết quả quảng cáo kiếm tiền | Sử dụng được | Cùng chức năng cá nhân |
 | Accept Payment | QR nhận thanh toán và cấu hình phương thức nhận tiền | Sử dụng được; thiếu cấu hình thì hướng dẫn bổ sung | Dùng thông tin nhận tiền của chính cá nhân |
 | Referral Link | Liên kết giới thiệu và công cụ chia sẻ | Sử dụng được khi đã có liên kết hợp lệ | Dùng liên kết thuộc tài khoản |
-| Quảng cáo | Kích hoạt và xem kết quả quảng cáo kiếm tiền | Sử dụng được | Cùng chức năng cá nhân |
 
 #### Hai trạng thái sidebar
 
@@ -448,7 +448,8 @@ PO đã duyệt định hướng mở Personal và quảng cáo kiếm tiền. T
 | Câu chữ và trường cá nhân | Nội dung mặc định, trường bắt buộc, tuỳ chọn ảnh đại diện và cách chọn công khai thông tin liên hệ. | Người dùng và PO |
 | Các menu ngoài One QR | Vị trí các công cụ làm việc trong hai mẫu sidebar. | Người dùng và PO |
 | Tip QR và Accept Payment | Cách hướng dẫn khi chưa liên kết tiệm; bố trí phần QR và phương thức nhận tiền. | Người dùng và PO |
-| Kích hoạt quảng cáo | Nội dung điều khoản, bằng chứng đồng ý khi triển khai và cách trình bày kết quả. | PO |
+| Kích hoạt quảng cáo | Chốt thời điểm tham gia kiếm tiền của Personal. #2420 yêu cầu Personal có thể bật quảng cáo. #1599 mô tả quảng cáo bắt buộc khi kích hoạt One QR, còn phản hồi trong ticket giới hạn triển khai đợt đó ở Business. Nội dung điều khoản, cách ghi nhận đồng ý và cách trình bày kết quả cũng cần được duyệt. | PO |
+| Chọn ngành cho Personal | #2420 xác định Personal được miễn lọc đối thủ theo ngành. Tài liệu kiếm tiền vẫn yêu cầu Personal chọn ngành ở A2 và áp dụng bộ lọc ở B6. Giữ quy tắc miễn lọc theo #2420 và xác nhận việc chọn ngành có phục vụ mục đích nào khác khi kích hoạt hay không. | PO |
 | Các thao tác bổ sung | Có bổ sung tải QR, tạm dừng/mở lại QR và thao tác tắt quảng cáo trong phạm vi tiếp theo hay không. | Người dùng và PO |
 | Phạm vi phát hành | Chốt thiết kế sau khi review prototype, trước khi triển khai sản phẩm. | Người dùng và PO |
 
@@ -466,8 +467,10 @@ Các yêu cầu đã nêu rõ ở A1–A4 và cấu trúc năm mục sidebar kh�
 
 | Nguồn | Nội dung đối chiếu |
 |---|---|
-| [Ticket #2420](https://github.com/vlink-group/vlink-nexora/issues/2420) và trao đổi PO ngày 28/10/2026 | Định hướng mở One QR và quảng cáo kiếm tiền cho Personal; khác biệt bộ lọc ngành giữa Business và Personal. |
-| Yêu cầu trực tiếp ngày 28/10/2026 | Nhóm sidebar, dùng lại My QR, thêm Quảng cáo, giữ bố cục Business và loại bỏ các thành phần tại phần thiết kế. |
+| [Ticket #2420](https://github.com/vlink-group/vlink-nexora/issues/2420) và [HTML tham khảo trong ticket](https://github.com/vlink-group/vlink-nexora/issues/2420#issuecomment-6463034406) | Yêu cầu mở One QR và quảng cáo kiếm tiền cho Personal, miễn lọc đối thủ theo ngành và dùng lại giao diện Business với các điều chỉnh dành cho cá nhân. |
+| [Ticket #1599](https://github.com/vlink-group/vlink-nexora/issues/1599) và [phản hồi về phạm vi triển khai](https://github.com/vlink-group/vlink-nexora/issues/1599#issuecomment-6461158796) | Nguồn đối chiếu về kích hoạt, ngành và phạm vi của đợt triển khai quảng cáo kiếm tiền. |
+| Yêu cầu trực tiếp ngày 28 tháng 10 năm 2026, được ghi lại trong tài liệu | Nhóm sidebar, dùng lại My QR, thêm Quảng cáo, giữ bố cục Business và loại bỏ các thành phần tại phần thiết kế. |
+| [Sidebar One QR Business trên staging](https://github.com/vlink-group/vlink-nexora-fe/blob/abbca74b7665d301be28ce647b424517ead7f223/src/components/dashboard/layout/ownerNavigation.ts#L182-L192) | Tham chiếu thứ tự các mục tương ứng của Personal. Business mở Referral Link từ trang One QR. Personal có mục Referral Link trong sidebar theo thiết kế ở trên. |
 | HTML tham chiếu `html/pages/qr-stations.html` của bộ mẫu Taxiq | Nguồn bố cục thẻ QR, ba cột chỉnh sửa, thông tin dùng chung, hiệu quả và liên hệ nhận được. File tham chiếu hiện chỉ có ở local, chưa được chia sẻ kèm. |
 | [Frontend tham chiếu](https://github.com/vlink-group/vlink-nexora-fe/commit/6506048c31d9e82dadd20837e77c6ab111d4d55f) | `origin/staging` đang có; phần cấu hình và bản xem trước One QR nằm tại `src/components/touchpoints/oneqr/OneQrConfigForm.tsx` và `OneQrPreview.tsx`. |
 | Cùng commit frontend | `src/components/staff-dashboard/constants.tsx` và `layout/StaffSidebar.tsx` thể hiện menu hiện có; `views/StaffMyQR.tsx` chứa nhận tip, thanh toán và giới thiệu; `views/StaffPay.tsx` quản lý phương thức nhận tiền. |
