@@ -885,6 +885,24 @@ a.btn {
   background: var(--viz-carousel-hover) !important;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    padding-bottom: 0;
+  }
+
+  .viz-carousel-controls {
+    position: relative;
+    inset: auto;
+    margin: 0 auto 12px;
+    transform: none;
+  }
+
+  .viz-carousel-options {
+    top: calc(100% + 4px);
+    bottom: auto;
+  }
+}
+
 .btn:disabled,
 .nav-link:disabled,
 .nav-link[aria-disabled=&quot;true&quot;] {
@@ -2885,7 +2903,12 @@ html&gt;body{padding:0}&lt;/style&gt;
         },
         { once: true },
       );
-      root.append(controls, status);
+      if (window.matchMedia(&quot;(hover: hover) and (pointer: fine)&quot;).matches) {
+        root.prepend(controls);
+      } else {
+        root.append(controls);
+      }
+      root.append(status);
       select(0);
     }
   })();

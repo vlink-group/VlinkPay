@@ -458,7 +458,7 @@ Các yêu cầu đã nêu rõ ở A1–A4 và cấu trúc năm mục sidebar kh�
 #### Prototype và cách mở
 
 - [Prototype sidebar và One QR Personal](assets/oneqr-personal/oneqr-personal-prototype.html): tải file HTML rồi mở bằng trình duyệt; tài nguyên giao diện cần kết nối Internet.
-- Dùng lựa chọn ở cuối bản mẫu để đổi giữa cá nhân chưa liên kết tiệm và thợ đã liên kết tiệm.
+- Dùng hai nút mũi tên hoặc danh sách chọn tài khoản để đổi giữa cá nhân chưa liên kết tiệm và thợ đã liên kết tiệm. Bộ chuyển nằm ở đầu bản mẫu trên desktop và cuối bản mẫu trên thiết bị cảm ứng.
 - Có thể thử sửa danh thiếp, thêm/sửa/bật/tắt/sắp xếp liên kết, lưu thay đổi, xem QR và kích hoạt quảng cáo.
 - Bản mẫu có màn hình phụ cho năm mục menu. Một số thao tác như bản in, ví điện thoại và liên kết đích được thể hiện bằng phần xem trước.
 - Các thao tác bổ sung trong danh sách Những điểm cần duyệt chưa phải chức năng đã có trong prototype.
