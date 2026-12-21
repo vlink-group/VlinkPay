@@ -15,9 +15,9 @@
 | Nội dung | Ý chính |
 |---|---|
 | Mục đích | Personal có One QR riêng để chia sẻ thông tin, liên kết và tham gia quảng cáo kiếm tiền. |
-| Nơi truy cập | Bổ sung nhóm One QR trên sidebar cho cả cá nhân chưa liên kết tiệm và thợ đã liên kết tiệm. |
+| Sidebar Personal | Cả hai trạng thái tài khoản đều dùng thứ tự **One QR → Tip QR → Quảng cáo → Accept Payment → Referral Link**. |
 | Luồng chính | Mở từ sidebar → sửa nội dung → xem trước và lưu → chia sẻ QR; phần quảng cáo có luồng kích hoạt riêng. |
-| Thiết kế | Dùng bố cục One QR Business đã có, điều chỉnh theo mục Thiết kế One QR cá nhân; áp dụng phạm vi tại A1–A4. |
+| Prototype | Hai nút mũi tên và danh sách chọn tài khoản nằm ở đầu bản mẫu trên desktop, ở cuối trên thiết bị cảm ứng. |
 | Trạng thái | Đã có prototype để review; chưa xác nhận triển khai trên sản phẩm. Quét QR không tự tạo thu nhập, theo D15. |
 
 ### Tổng quan
