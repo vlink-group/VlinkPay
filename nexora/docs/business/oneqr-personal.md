@@ -15,7 +15,7 @@
 | Nội dung | Ý chính |
 |---|---|
 | Mục đích | Personal có One QR riêng để chia sẻ thông tin, liên kết và tham gia quảng cáo kiếm tiền. |
-| Sidebar Personal | Cả hai trạng thái tài khoản đều dùng thứ tự **One QR → Tip QR → Quảng cáo → Accept Payment → Referral Link**. |
+| Sidebar Personal | Cả hai trạng thái tài khoản đều dùng thứ tự **One QR → Tip QR → Advertising → Payment QR → Referral Link** trong giao diện tiếng Anh. |
 | Luồng chính | Mở từ sidebar → sửa nội dung → xem trước và lưu → chia sẻ QR; phần quảng cáo có luồng kích hoạt riêng. |
 | Prototype | Hai nút mũi tên và danh sách chọn tài khoản nằm ở đầu bản mẫu trên desktop, ở cuối trên thiết bị cảm ứng. |
 | Trạng thái | Đã có prototype để review; chưa xác nhận triển khai trên sản phẩm. Quét QR không tự tạo thu nhập, theo D15. |
@@ -37,9 +37,9 @@ Code tham chiếu hiện gắn phần quản lý One QR với Business. Những 
 | One QR cá nhân | Mã dẫn đến trang thông tin và các liên kết của chủ tài khoản. |
 | Danh thiếp cá nhân | Nơi quản lý tên hiển thị, giới thiệu và thông tin muốn công khai trên trang QR. |
 | Tip QR | Mục dùng lại chức năng QR nhận tip trong My QR hiện có của thợ. |
-| Accept Payment | Mục quản lý QR nhận thanh toán cá nhân và các phương thức nhận tiền. |
+| Payment QR | Mục quản lý QR nhận thanh toán cá nhân và các phương thức nhận tiền. |
 | Referral Link | Mục sử dụng liên kết giới thiệu hiện có của tài khoản. |
-| Quảng cáo | Mục tham gia hiển thị nội dung tài trợ và xem kết quả kiếm tiền của chủ QR. |
+| Advertising | Mục tham gia hiển thị nội dung tài trợ và xem kết quả kiếm tiền của chủ QR. |
 | Prototype | Bản mô phỏng giao diện và thao tác để duyệt thiết kế, dùng dữ liệu mẫu. |
 
 ### Người dùng và trách nhiệm
@@ -55,24 +55,24 @@ Code tham chiếu hiện gắn phần quản lý One QR với Business. Những 
 
 #### Cấu trúc và màn hình đích
 
-Nhóm One QR dùng thứ tự các mục tương ứng trong sidebar Business. **Quảng cáo** nằm ngay sau **Tip QR**. **Referral Link** giữ lối vào riêng cho Personal và đứng cuối nhóm.
+Nhóm One QR dùng thứ tự các mục tương ứng trong sidebar Business. **Referral Link** có lối vào riêng cho Personal và đứng cuối nhóm. Menu và tiêu đề màn hình dùng cùng nhãn theo ngôn ngữ giao diện.
 
 ```text
 One QR
   One QR
   Tip QR
-  Quảng cáo
-  Accept Payment
+  Advertising
+  Payment QR
   Referral Link
 ```
 
-| Mục con | Màn hình đích | Chưa liên kết tiệm | Đã liên kết tiệm |
-|---|---|---|---|
-| One QR | Quản lý trang One QR cá nhân | Sử dụng được | Cùng chức năng cá nhân |
-| Tip QR | QR nhận tip dùng lại từ My QR của thợ | Hiển thị tình trạng và hướng dẫn theo B7 | Hiển thị QR theo tiệm và quyền hợp lệ |
-| Quảng cáo | Kích hoạt và xem kết quả quảng cáo kiếm tiền | Sử dụng được | Cùng chức năng cá nhân |
-| Accept Payment | QR nhận thanh toán và cấu hình phương thức nhận tiền | Sử dụng được; thiếu cấu hình thì hướng dẫn bổ sung | Dùng thông tin nhận tiền của chính cá nhân |
-| Referral Link | Liên kết giới thiệu và công cụ chia sẻ | Sử dụng được khi đã có liên kết hợp lệ | Dùng liên kết thuộc tài khoản |
+| Nhãn tiếng Anh | Nhãn tiếng Việt | Màn hình đích | Chưa liên kết tiệm | Đã liên kết tiệm |
+|---|---|---|---|---|
+| One QR | One QR | Quản lý trang One QR cá nhân | Sử dụng được | Cùng chức năng cá nhân |
+| Tip QR | Mã nhận Tip | QR nhận tip dùng lại từ My QR của thợ | Hiển thị tình trạng và hướng dẫn theo B7 | Hiển thị QR theo tiệm và quyền hợp lệ |
+| Advertising | Quảng cáo | Kích hoạt và xem kết quả quảng cáo kiếm tiền | Sử dụng được | Cùng chức năng cá nhân |
+| Payment QR | QR Thanh toán | QR nhận thanh toán và cấu hình phương thức nhận tiền | Màn hình mở được và hướng dẫn bổ sung khi thiếu cấu hình. | Dùng thông tin nhận tiền của chính cá nhân |
+| Referral Link | Link giới thiệu | Liên kết giới thiệu và công cụ chia sẻ | Sử dụng được khi đã có liên kết hợp lệ | Dùng liên kết thuộc tài khoản |
 
 #### Hai trạng thái sidebar
 
@@ -89,7 +89,7 @@ Nhóm mới được đặt sau Community. Vị trí các menu ngoài One QR là
 
 #### Bố cục giữ từ One QR Business
 
-Màn hình **One QR của tôi** giữ bố cục quản lý hiện có và thay nội dung cho phù hợp với cá nhân.
+Màn hình **One QR** giữ bố cục quản lý hiện có và thay nội dung cho phù hợp với cá nhân.
 
 | Khu vực | Nội dung và thao tác |
 |---|---|
@@ -117,7 +117,7 @@ Thông tin tiệm đã liên kết có thể xuất hiện trong phần giới t
 
 | Nội dung | Cách dùng trong thiết kế |
 |---|---|
-| Tiêu đề trang quản lý | “One QR của tôi”. |
+| Tiêu đề trang quản lý | “One QR”. |
 | Mô tả | “Một mã QR để chia sẻ thông tin và các liên kết của bạn.” |
 | Tên One QR | Tên để chủ tài khoản nhận biết QR, ví dụ “NGUYỄN MINH AN — One QR”. |
 | Tên hiển thị | Tên cá nhân từ hồ sơ; chủ tài khoản có thể chỉnh trong Danh thiếp cá nhân. |
@@ -128,7 +128,7 @@ Thông tin tiệm đã liên kết có thể xuất hiện trong phần giới t
 | Email và số điện thoại | Tuỳ chọn; có lựa chọn công khai riêng trong Danh thiếp cá nhân, theo C11. |
 | Thông tin không có dữ liệu | Bỏ thành phần tương ứng trên trang công khai; màn hình quản lý hướng dẫn bổ sung khi cần. |
 
-Nhãn menu giữ nguyên theo cấu trúc sidebar. Nội dung trong prototype dùng tiếng Việt để review; câu chữ giới thiệu nói về cá nhân đang sở hữu QR.
+Prototype dùng nhãn tiếng Anh cho menu One QR và tiêu đề các màn hình tương ứng. Nội dung minh họa dùng tiếng Việt để review.
 
 #### Hai mẫu nội dung
 
@@ -158,9 +158,9 @@ Trang công khai ưu tiên hiển thị trên điện thoại. Thông tin riêng
 
 | Màn hình | Phạm vi |
 |---|---|
-| Quảng cáo | Giải thích tham gia kiếm tiền, lựa chọn đồng ý, nút kích hoạt, trạng thái và khu vực kết quả/thu nhập. |
+| Advertising | Giải thích tham gia kiếm tiền, lựa chọn đồng ý, nút kích hoạt, trạng thái và khu vực kết quả/thu nhập. |
 | Tip QR | Dùng lại My QR nhận tip của thợ; có hướng dẫn khi chưa đủ điều kiện theo B7. |
-| Accept Payment | QR nhận tiền của cá nhân và danh sách phương thức nhận tiền trong cùng màn hình. |
+| Payment QR | QR nhận tiền của cá nhân và danh sách phương thức nhận tiền trong cùng màn hình. |
 | Referral Link | Liên kết giới thiệu của tài khoản, thao tác sao chép và thêm liên kết này vào One QR. |
 
 ### Các luồng từ đầu đến cuối
@@ -229,7 +229,7 @@ flowchart TD
 
 **Người thực hiện:** Chủ tài khoản Personal.
 
-**Bắt đầu:** Người dùng chọn One QR → Quảng cáo.
+**Bắt đầu:** Người dùng mở Advertising trong nhóm One QR.
 
 **Kết quả:** Hệ thống thể hiện lựa chọn tham gia và trạng thái đã kích hoạt.
 
@@ -240,7 +240,7 @@ flowchart TD
 
 | Bước | Ai | Hành động | Phản hồi hệ thống |
 |---|---|---|---|
-| 1 | Chủ tài khoản | Mở Quảng cáo và đọc nội dung tham gia | Hệ thống hiển thị giải thích và lựa chọn đồng ý theo C12. |
+| 1 | Chủ tài khoản | Mở Advertising và đọc nội dung tham gia | Hệ thống hiển thị giải thích và lựa chọn đồng ý theo C12. |
 | 2 | Chủ tài khoản | Chọn đồng ý và kích hoạt, hoặc quay lại | Hệ thống giữ trạng thái chưa kích hoạt hoặc chuyển sang đã kích hoạt. |
 | 3 | Chủ tài khoản | Xem kết quả và bản xem trước | Hệ thống trình bày nội dung tài trợ, dữ liệu và trạng thái trống theo C12–C13. |
 
@@ -355,7 +355,7 @@ stateDiagram-v2
 
 #### A. Phạm vi One QR Personal
 
-- **A1. Sử dụng độc lập:** Mỗi Personal có One QR riêng và nhóm menu tại phần Sidebar. Việc mở One QR, Accept Payment, Referral Link và Quảng cáo không yêu cầu tạo Business, trở thành thợ hoặc liên kết tiệm.
+- **A1. Sử dụng độc lập:** Mỗi Personal có One QR riêng và nhóm menu tại phần Sidebar. Chủ tài khoản có thể mở One QR, Payment QR, Referral Link và Advertising ngay cả khi chưa tạo Business, chưa trở thành thợ hoặc chưa liên kết tiệm.
 - **A2. Quảng cáo kiếm tiền:** Personal được tham gia hiển thị quảng cáo; kết quả và thu nhập phải thuộc đúng tài khoản sở hữu QR.
 - **A3. Bộ lọc ngành:** Personal không áp dụng bộ lọc chặn đối thủ theo ngành. Chính sách kiểm duyệt và phân phối chung vẫn áp dụng; Business tiếp tục xử lý ngành theo phạm vi riêng.
 - **A4. Giao diện cá nhân:** Thiết kế giữ các khu vực được liệt kê trong phần Thiết kế One QR cá nhân, loại bỏ đúng danh sách đã nêu và dùng câu chữ về cá nhân. Tên và thứ tự năm mục sidebar theo cấu trúc tại phần Sidebar.
@@ -365,7 +365,7 @@ stateDiagram-v2
 - **B5. Dữ liệu cá nhân:** Liên kết hoặc rời tiệm không tự tạo One QR mới, đổi mã giới thiệu, xoá phương thức nhận tiền hay gộp thu nhập với tiệm. Quyền xem lịch sử làm việc tiếp tục theo chính sách của dữ liệu đó.
 - **B6. Kiểm tra quyền:** Chức năng làm việc và QR theo tiệm chỉ sử dụng khi máy chủ xác nhận có quyền hợp lệ. Liên kết đang chờ hoặc lỗi tải quyền không được coi là đã liên kết.
 - **B7. Tip QR:** Mục này luôn xuất hiện trong nhóm. Khi chưa có QR hợp lệ, màn hình nêu rõ tình trạng và hướng dẫn liên kết hoặc chờ xác nhận; có nhiều tiệm thì chọn trong các tiệm được phép. Hệ thống không dùng QR của người hoặc tiệm khác để thay thế.
-- **B8. Một nơi quản lý:** Tip QR dùng lại My QR của thợ; Accept Payment dùng lại QR thanh toán và cấu hình phương thức nhận tiền; Referral Link dùng lại liên kết giới thiệu. Chuyển các lối vào này sang nhóm mới và bỏ mục sidebar trùng, gồm My QR và Payout Methods cũ; đường dẫn cũ được giữ hoặc chuyển hướng phù hợp.
+- **B8. Một nơi quản lý:** Tip QR dùng lại My QR của thợ. Payment QR dùng lại QR thanh toán và cấu hình phương thức nhận tiền. Referral Link dùng lại liên kết giới thiệu. Chuyển các lối vào này sang nhóm mới và bỏ mục sidebar trùng, gồm My QR và Payout Methods cũ. Hệ thống giữ hoặc chuyển hướng đường dẫn cũ đến màn hình tương ứng.
 - **B9. Điều hướng:** Nhóm cha cho mở hoặc thu gọn; mục đang chọn được đánh dấu rõ. Menu trên máy tính và điện thoại dùng cùng cấu trúc và quyền.
 
 #### C. Nội dung, thông tin công khai và quảng cáo
@@ -379,7 +379,7 @@ stateDiagram-v2
 
 - **D14. Mô phỏng thao tác:** Prototype dùng dữ liệu mẫu và phản hồi trong bản xem trước; không thực hiện thanh toán, gửi tip, thay đổi số dư, liên kết tiệm hoặc tạo chiến dịch thật.
 - **D15. Ghi nhận thu nhập:** Quét QR, mở trang hoặc bấm nội dung không tự chứng minh đã được trả tiền. Cơ chế điểm, điều kiện hợp lệ và rút tiền được tham chiếu ở tài liệu liên quan; tài liệu này không đặt mức thưởng hoặc tỷ lệ quy đổi mới.
-- **D16. Phạm vi quảng cáo:** Tab Quảng cáo trong mẫu này phục vụ hiển thị quảng cáo để kiếm tiền. Việc tạo chiến dịch quảng cáo trả phí thuộc phạm vi khác.
+- **D16. Phạm vi quảng cáo:** Tab Advertising trong mẫu này phục vụ hiển thị quảng cáo để kiếm tiền. Việc tạo chiến dịch quảng cáo trả phí thuộc phạm vi khác.
 
 ### Tiêu chí nghiệm thu thiết kế
 
@@ -415,7 +415,7 @@ stateDiagram-v2
 |---|---|---|
 | Thiếu tên hoặc URL không hợp lệ | Hệ thống chỉ rõ trường cần sửa và giữ nội dung đang nhập. | Chủ tài khoản |
 | Chưa thêm liên kết | Trang công khai vẫn hiển thị phần đủ dữ liệu; phần quản lý nhắc thêm nội dung. | Chủ tài khoản |
-| Chưa cấu hình nhận thanh toán | Accept Payment hướng dẫn bổ sung; liên kết trên trang công khai áp dụng C10. | Chủ tài khoản |
+| Chưa cấu hình nhận thanh toán | Payment QR hướng dẫn bổ sung. Liên kết trên trang công khai áp dụng C10. | Chủ tài khoản |
 | Chưa có liên kết giới thiệu | Referral Link thông báo chưa có dữ liệu và cho thử lại. | Hệ thống và chủ tài khoản |
 | Đang chờ tiệm xác nhận | Tip QR thể hiện tình trạng chờ theo B6–B7. | Tiệm và chủ tài khoản |
 | Không tải được quyền theo tiệm | Hệ thống cho thử lại; việc mở chức năng tuân theo B6. | Hệ thống |
@@ -447,7 +447,7 @@ PO đã duyệt định hướng mở Personal và quảng cáo kiếm tiền. T
 |---|---|---|
 | Câu chữ và trường cá nhân | Nội dung mặc định, trường bắt buộc, tuỳ chọn ảnh đại diện và cách chọn công khai thông tin liên hệ. | Người dùng và PO |
 | Các menu ngoài One QR | Vị trí các công cụ làm việc trong hai mẫu sidebar. | Người dùng và PO |
-| Tip QR và Accept Payment | Cách hướng dẫn khi chưa liên kết tiệm; bố trí phần QR và phương thức nhận tiền. | Người dùng và PO |
+| Tip QR và Payment QR | Cách hướng dẫn khi chưa liên kết tiệm và bố trí phần QR cùng phương thức nhận tiền. | Người dùng và PO |
 | Kích hoạt quảng cáo | Chốt thời điểm tham gia kiếm tiền của Personal. #2420 yêu cầu Personal có thể bật quảng cáo. #1599 mô tả quảng cáo bắt buộc khi kích hoạt One QR, còn phản hồi trong ticket giới hạn triển khai đợt đó ở Business. Nội dung điều khoản, cách ghi nhận đồng ý và cách trình bày kết quả cũng cần được duyệt. | PO |
 | Chọn ngành cho Personal | #2420 xác định Personal được miễn lọc đối thủ theo ngành. Tài liệu kiếm tiền vẫn yêu cầu Personal chọn ngành ở A2 và áp dụng bộ lọc ở B6. Giữ quy tắc miễn lọc theo #2420 và xác nhận việc chọn ngành có phục vụ mục đích nào khác khi kích hoạt hay không. | PO |
 | Các thao tác bổ sung | Có bổ sung tải QR, tạm dừng/mở lại QR và thao tác tắt quảng cáo trong phạm vi tiếp theo hay không. | Người dùng và PO |

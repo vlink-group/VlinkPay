@@ -2030,8 +2030,8 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;div class=&quot;oq-submenu&quot; data-group=&quot;oneqr&quot;&gt;
             &lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-page=&quot;oneqr&quot; aria-current=&quot;page&quot;&gt;&lt;span class=&quot;oq-dot&quot;&gt;&lt;/span&gt;One QR&lt;/button&gt;
             &lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-page=&quot;tip&quot;&gt;&lt;span class=&quot;oq-dot&quot;&gt;&lt;/span&gt;Tip QR&lt;/button&gt;
-            &lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-page=&quot;ads&quot;&gt;&lt;span class=&quot;oq-dot&quot;&gt;&lt;/span&gt;Quảng cáo&lt;/button&gt;
-            &lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-page=&quot;payment&quot;&gt;&lt;span class=&quot;oq-dot&quot;&gt;&lt;/span&gt;Accept Payment&lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-page=&quot;ads&quot;&gt;&lt;span class=&quot;oq-dot&quot;&gt;&lt;/span&gt;Advertising&lt;/button&gt;
+            &lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-page=&quot;payment&quot;&gt;&lt;span class=&quot;oq-dot&quot;&gt;&lt;/span&gt;Payment QR&lt;/button&gt;
             &lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-page=&quot;referral&quot;&gt;&lt;span class=&quot;oq-dot&quot;&gt;&lt;/span&gt;Referral Link&lt;/button&gt;
           &lt;/div&gt;
           &lt;div data-workspace hidden&gt;
@@ -2055,7 +2055,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       &lt;main class=&quot;oq-content&quot;&gt;
         &lt;button class=&quot;oq-button oq-mobile-menu cursor-interaction&quot; type=&quot;button&quot; data-action=&quot;menu&quot;&gt;&lt;i data-lucide=&quot;menu&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;Menu&lt;/button&gt;
         &lt;div class=&quot;oq-breadcrumb&quot;&gt;Personal &lt;span&gt;›&lt;/span&gt; One QR&lt;/div&gt;
-        &lt;header class=&quot;oq-heading&quot;&gt;&lt;div&gt;&lt;h1 data-page-title&gt;One QR của tôi&lt;/h1&gt;&lt;p data-page-description&gt;Một mã QR để chia sẻ thông tin và các liên kết của bạn.&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;oq-tag&quot;&gt;Bản mẫu&lt;/span&gt;&lt;/header&gt;
+        &lt;header class=&quot;oq-heading&quot;&gt;&lt;div&gt;&lt;h1 data-page-title&gt;One QR&lt;/h1&gt;&lt;p data-page-description&gt;Một mã QR để chia sẻ thông tin và các liên kết của bạn.&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;oq-tag&quot;&gt;Bản mẫu&lt;/span&gt;&lt;/header&gt;
         &lt;section data-panel=&quot;oneqr&quot;&gt;
           &lt;div class=&quot;oq-head-row&quot;&gt;&lt;span class=&quot;oq-small&quot;&gt;Hoạt động hôm nay&lt;/span&gt;&lt;span class=&quot;oq-tag&quot;&gt;Dữ liệu minh hoạ&lt;/span&gt;&lt;/div&gt;
           &lt;div class=&quot;oq-stats&quot;&gt;
@@ -2142,12 +2142,12 @@ html&gt;body{padding:0}&lt;/style&gt;
       const icon = name =&gt; `&lt;i data-lucide=&quot;${name}&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;`;
       const escape = value =&gt; String(value).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g, ch =&gt; ({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[ch]));
       const url = &#x27;https://example.com/oneqr/minh-an&#x27;;
-      const pages = {
-        oneqr:[&#x27;One QR của tôi&#x27;,&#x27;Một mã QR để chia sẻ thông tin và các liên kết của bạn.&#x27;],
-        tip:[&#x27;Tip QR&#x27;,&#x27;Chia sẻ mã QR để nhận tip từ khách.&#x27;],
-        payment:[&#x27;Accept Payment&#x27;,&#x27;Nhận tiền qua liên kết và các phương thức thanh toán của bạn.&#x27;],
-        referral:[&#x27;Referral Link&#x27;,&#x27;Chia sẻ liên kết giới thiệu của riêng bạn.&#x27;],
-        ads:[&#x27;Quảng cáo&#x27;,&#x27;Cho phép hiển thị quảng cáo trên One QR cá nhân để kiếm tiền.&#x27;]
+      const pageDescriptions = {
+        oneqr: &#x27;Một mã QR để chia sẻ thông tin và các liên kết của bạn.&#x27;,
+        tip: &#x27;Chia sẻ mã QR để nhận tip từ khách.&#x27;,
+        payment: &#x27;Nhận tiền qua liên kết và các phương thức thanh toán của bạn.&#x27;,
+        referral: &#x27;Chia sẻ liên kết giới thiệu của riêng bạn.&#x27;,
+        ads: &#x27;Cho phép hiển thị quảng cáo trên One QR cá nhân để kiếm tiền.&#x27;
       };
       const controllers = [];
       const validUrl = value =&gt; { try { return [&#x27;https:&#x27;,&#x27;http:&#x27;].includes(new URL(value).protocol); } catch { return false; } };
@@ -2237,8 +2237,8 @@ html&gt;body{padding:0}&lt;/style&gt;
           state.page=page;
           $$(&#x27;[data-panel]&#x27;).forEach(p=&gt;p.hidden=p.dataset.panel!==page);
           $$(&#x27;[data-page]&#x27;).forEach(b=&gt;{ if(b.dataset.page===page) b.setAttribute(&#x27;aria-current&#x27;,&#x27;page&#x27;); else b.removeAttribute(&#x27;aria-current&#x27;); });
-          $(&#x27;[data-page-title]&#x27;).textContent=pages[page][0];
-          $(&#x27;[data-page-description]&#x27;).textContent=pages[page][1];
+          $(&#x27;[data-page-title]&#x27;).textContent = $(&#x27;[data-page][aria-current=&quot;page&quot;]&#x27;).textContent.trim();
+          $(&#x27;[data-page-description]&#x27;).textContent = pageDescriptions[page];
           if(scene.getBoundingClientRect().width&lt;=620) $(&#x27;.oq-app&#x27;).classList.remove(&#x27;oq-nav-open&#x27;);
         }
         function addModule(title=&#x27;Liên kết mới&#x27;, target=&#x27;https://example.com/&#x27;, selectedIcon=&#x27;link-2&#x27;) {
@@ -2327,7 +2327,8 @@ html&gt;body{padding:0}&lt;/style&gt;
           for(const k of [&#x27;name&#x27;,&#x27;welcome&#x27;,&#x27;publicName&#x27;,&#x27;bio&#x27;]) if(typeof saved[k]===&#x27;string&#x27;) state[k]=saved[k];
           state.ads=Boolean(saved.ads); $(&#x27;[data-setting=&quot;name&quot;]&#x27;).value=state.name; $(&#x27;[data-setting=&quot;welcome&quot;]&#x27;).value=state.welcome;
           if(state.ads) { $(&#x27;[data-ad-status]&#x27;).textContent=&#x27;Đã kích hoạt&#x27;; $(&#x27;[data-ad-onboarding]&#x27;).hidden=true; $(&#x27;[data-ad-enabled]&#x27;).hidden=false; }
-          renderModules(); selectPage(pages[saved.page]?saved.page:&#x27;oneqr&#x27;);
+          renderModules();
+          selectPage(Object.hasOwn(pageDescriptions, saved.page) ? saved.page : &#x27;oneqr&#x27;);
         }
         controllers.push({scene,snapshot:()=&gt;({modules:state.modules,name:state.name,welcome:state.welcome,publicName:state.publicName,bio:state.bio,ads:state.ads,page:state.page}),restore});
       });
