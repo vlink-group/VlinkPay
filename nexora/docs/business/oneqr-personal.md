@@ -16,7 +16,7 @@
 |---|---|
 | Mục đích | Personal có One QR riêng để chia sẻ thông tin, liên kết và tham gia quảng cáo kiếm tiền. |
 | Sidebar Personal | Cả hai trạng thái tài khoản đều dùng thứ tự **One QR → Tip QR → Advertising → Payment QR → Referral Link** trong giao diện tiếng Anh. |
-| Luồng chính | Mở từ sidebar → sửa nội dung → xem trước và lưu → chia sẻ QR; phần quảng cáo có luồng kích hoạt riêng. |
+| Luồng chính | Mở từ sidebar, chỉnh và lưu nội dung, rồi chia sẻ QR. Personal có thể bật quảng cáo sau khi đồng ý điều khoản, không cần chọn ngành. |
 | Prototype | Hai nút mũi tên và danh sách chọn tài khoản nằm ở đầu bản mẫu trên desktop, ở cuối trên thiết bị cảm ứng. |
 | Trạng thái | Đã có prototype để review; chưa xác nhận triển khai trên sản phẩm. Quét QR không tự tạo thu nhập, theo D15. |
 
@@ -240,7 +240,7 @@ flowchart TD
 
 | Bước | Ai | Hành động | Phản hồi hệ thống |
 |---|---|---|---|
-| 1 | Chủ tài khoản | Mở Advertising và đọc nội dung tham gia | Hệ thống hiển thị giải thích và lựa chọn đồng ý theo C12. |
+| 1 | Chủ tài khoản | Mở Advertising và đọc nội dung tham gia | Hệ thống mở thẳng phần giải thích và điều khoản theo C12. |
 | 2 | Chủ tài khoản | Chọn đồng ý và kích hoạt, hoặc quay lại | Hệ thống giữ trạng thái chưa kích hoạt hoặc chuyển sang đã kích hoạt. |
 | 3 | Chủ tài khoản | Xem kết quả và bản xem trước | Hệ thống trình bày nội dung tài trợ, dữ liệu và trạng thái trống theo C12–C13. |
 
@@ -372,7 +372,7 @@ stateDiagram-v2
 
 - **C10. Nội dung hiển thị:** Chủ tài khoản được thêm, sửa, xoá, đổi thứ tự và bật/tắt liên kết. Nội dung muốn hiển thị cần có tên và URL hợp lệ. Chức năng thanh toán hoặc nhận tip trên trang chỉ xuất hiện khi có cấu hình phù hợp; mã QR giữ nguyên khi sửa nội dung.
 - **C11. Công khai dữ liệu:** Trang QR chỉ đưa ra thông tin chủ tài khoản chọn chia sẻ. Email đăng nhập, số điện thoại và địa chỉ riêng không được tự công khai. Thu nhập, lịch sử giao dịch, hồ sơ xác minh và thông tin nhận tiền chi tiết thuộc khu vực riêng; trang nhận thanh toán chỉ hiển thị dữ liệu cần thiết theo cấu hình nhận tiền.
-- **C12. Kích hoạt quảng cáo:** Người dùng đọc nội dung tham gia và chủ động chọn đồng ý; ô đồng ý ban đầu để trống, nút kích hoạt chỉ dùng được khi đã đồng ý. Nội dung quảng cáo mang nhãn tài trợ. Khi chưa có quảng cáo phù hợp, trang vẫn dùng được và không để ô quảng cáo trống.
+- **C12. Kích hoạt quảng cáo:** Tài khoản Personal không cần chọn ngành chính hoặc ngành phụ để bật quảng cáo. Người dùng đọc điều khoản và chủ động chọn đồng ý. Ô đồng ý ban đầu để trống và nút kích hoạt chỉ dùng được sau khi người dùng đồng ý. Nội dung quảng cáo mang nhãn tài trợ. Khi chưa có quảng cáo phù hợp, trang vẫn dùng được và ẩn vị trí quảng cáo.
 - **C13. Kết quả hoạt động:** Chỉ chủ tài khoản xem khu vực kết quả và thu nhập. Prototype dùng dữ liệu minh hoạ hoặc trạng thái chưa có dữ liệu; không trình bày số mẫu như số dư thật.
 
 #### D. Giới hạn prototype
@@ -404,7 +404,8 @@ stateDiagram-v2
 
 #### Quảng cáo và dữ liệu mẫu
 
-- [ ] Kích hoạt quảng cáo đáp ứng C12.
+- [ ] Màn Advertising của Personal mở thẳng phần điều khoản theo C12.
+- [ ] Yêu cầu kích hoạt của Personal hợp lệ khi đã đồng ý điều khoản và không gửi thông tin ngành, theo C12.
 - [ ] Kết quả và thu nhập đáp ứng C13.
 - [ ] Nội dung tài trợ được nhận biết rõ.
 - [ ] Mọi thao tác trong prototype tuân theo D14–D16.
@@ -435,7 +436,7 @@ PO đã duyệt định hướng mở Personal và quảng cáo kiếm tiền. T
 
 ### Tính năng liên quan
 
-- **[OneQR — Tham gia, tích luỹ, đổi điểm và rút tiền](https://github.com/vlink-group/VlinkPay/blob/docs/1599-oneqr-earnings-points/nexora/docs/business/business-oneqr-earnings.md):** Tham chiếu cơ chế điểm, số dư và rút tiền cho D15. Các lựa chọn giao diện và ngành của Personal áp dụng A3–A4 trong tài liệu này.
+- [OneQR — Tham gia, tích luỹ, đổi điểm và rút tiền](https://github.com/vlink-group/VlinkPay/blob/docs/1599-oneqr-earnings-points/nexora/docs/business/business-oneqr-earnings.md) mô tả cơ chế điểm, số dư và rút tiền cho D15. Quy tắc chọn ngành khi bật quảng cáo cho Personal áp dụng theo C12 trong tài liệu này. Bộ lọc ngành áp dụng theo A3.
 - **One QR Business:** Nguồn bố cục chỉnh nội dung, cấu hình và xem trước; chưa có tài liệu giao diện riêng đi kèm trong phạm vi gộp này.
 - **My QR và phương thức nhận tiền của thợ:** Nguồn chức năng dùng lại theo B8; các màn hình code được dẫn trong phụ lục.
 
@@ -449,7 +450,6 @@ PO đã duyệt định hướng mở Personal và quảng cáo kiếm tiền. T
 | Các menu ngoài One QR | Vị trí các công cụ làm việc trong hai mẫu sidebar. | Người dùng và PO |
 | Tip QR và Payment QR | Cách hướng dẫn khi chưa liên kết tiệm và bố trí phần QR cùng phương thức nhận tiền. | Người dùng và PO |
 | Kích hoạt quảng cáo | Chốt thời điểm tham gia kiếm tiền của Personal. #2420 yêu cầu Personal có thể bật quảng cáo. #1599 mô tả quảng cáo bắt buộc khi kích hoạt One QR, còn phản hồi trong ticket giới hạn triển khai đợt đó ở Business. Nội dung điều khoản, cách ghi nhận đồng ý và cách trình bày kết quả cũng cần được duyệt. | PO |
-| Chọn ngành cho Personal | #2420 xác định Personal được miễn lọc đối thủ theo ngành. Tài liệu kiếm tiền vẫn yêu cầu Personal chọn ngành ở A2 và áp dụng bộ lọc ở B6. Giữ quy tắc miễn lọc theo #2420 và xác nhận việc chọn ngành có phục vụ mục đích nào khác khi kích hoạt hay không. | PO |
 | Các thao tác bổ sung | Có bổ sung tải QR, tạm dừng/mở lại QR và thao tác tắt quảng cáo trong phạm vi tiếp theo hay không. | Người dùng và PO |
 | Phạm vi phát hành | Chốt thiết kế sau khi review prototype, trước khi triển khai sản phẩm. | Người dùng và PO |
 
@@ -469,6 +469,8 @@ Các yêu cầu đã nêu rõ ở A1–A4 và cấu trúc năm mục sidebar kh�
 |---|---|
 | [Ticket #2420](https://github.com/vlink-group/vlink-nexora/issues/2420) và [HTML tham khảo trong ticket](https://github.com/vlink-group/vlink-nexora/issues/2420#issuecomment-6463034406) | Yêu cầu mở One QR và quảng cáo kiếm tiền cho Personal, miễn lọc đối thủ theo ngành và dùng lại giao diện Business với các điều chỉnh dành cho cá nhân. |
 | [Ticket #1599](https://github.com/vlink-group/vlink-nexora/issues/1599) và [phản hồi về phạm vi triển khai](https://github.com/vlink-group/vlink-nexora/issues/1599#issuecomment-6461158796) | Nguồn đối chiếu về kích hoạt, ngành và phạm vi của đợt triển khai quảng cáo kiếm tiền. |
+| Xác nhận của người dùng ngày 21 tháng 12 năm 2026 | Personal không cần chọn ngành khi bật quảng cáo, theo C12. |
+| [Kiểm tra ngành trong API bật quảng cáo](https://github.com/vlink-group/vlink-nexora/blob/38282d13e95aeb0340c399d930a9fae32e09ffaa/backend/src/Application/Features/OneQrEarnings/Participation/Shared/OneQrIndustryChoiceValidator.cs#L13-L19) | `POST /api/v1/oneqr-earnings/participation/activate` hiện bắt buộc `primaryIndustryId`. Khi triển khai C12, API cần chấp nhận tài khoản Personal đã đồng ý điều khoản mà không gửi ngành. Business tiếp tục chọn ngành theo luồng hiện có. |
 | Yêu cầu trực tiếp ngày 28 tháng 10 năm 2026, được ghi lại trong tài liệu | Nhóm sidebar, dùng lại My QR, thêm Quảng cáo, giữ bố cục Business và loại bỏ các thành phần tại phần thiết kế. |
 | [Sidebar One QR Business trên staging](https://github.com/vlink-group/vlink-nexora-fe/blob/abbca74b7665d301be28ce647b424517ead7f223/src/components/dashboard/layout/ownerNavigation.ts#L182-L192) | Tham chiếu thứ tự các mục tương ứng của Personal. Business mở Referral Link từ trang One QR. Personal có mục Referral Link trong sidebar theo thiết kế ở trên. |
 | HTML tham chiếu `html/pages/qr-stations.html` của bộ mẫu Taxiq | Nguồn bố cục thẻ QR, ba cột chỉnh sửa, thông tin dùng chung, hiệu quả và liên hệ nhận được. File tham chiếu hiện chỉ có ở local, chưa được chia sẻ kèm. |
